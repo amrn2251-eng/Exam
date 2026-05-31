@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>امتحان العلوم الشامل - مستر عمرو عبد الرازق</title>
+  
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f4f8;
+      padding: 15px;
+      margin: 0;
+      -webkit-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    .quiz-container {
+      max-width: 750px;
+      margin: 20px auto;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      border-top: 6px solid #2980b9;
+      position: relative;
+    }
+    .header-zone {
+      text-align: center;
+      margin-bottom: 25px;
+      background: #eef5f9;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    h2 { color: #2c3e50; margin: 0 0 8px 0; font-size: 24px; }
+    h3 { color: #34495e; margin: 0 0 5px 0; font-size: 18px; }
+    .teacher-name { color: #e67e22; font-weight: bold; margin: 5px 0 0 0; }
+    
+    .timer-box {
+      display: none;
+      text-align: center;
+      background: #c0392b;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    
+    .student-info {
+      background: #fff3e0;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      border: 1px solid #ffe0b2;
+    }
+    .student-info label { font-weight: bold; color: #d35400; display: block; margin-bottom: 8px; }
+    .student-info input {
+      width: 100%; padding: 10px; border: 1px solid #ffcc80; border-radius: 6px; font-size: 16px; box-sizing: border-box;
+    }
+    
+    .step-block {
+      display: none;
+      border: 1px solid #dcdde1;
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 25px;
+      background: #fafbfc;
+    }
+    .step-block.active { display: block; }
+    
+    .question-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #2980b9;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #eef5f9;
+      padding-bottom: 8px;
+    }
+    .question-item label {
+      display: block; font-weight: 600; color: #2c3e50; margin-bottom: 10px; line-height: 1.6; font-size: 16px;
+    }
+    .equation-box {
+      direction: ltr !important;
+      text-align: left !important;
+      font-weight: bold; 
+      font-size: 19px; 
+      margin: 12px 0; 
+      padding: 10px;
+      background-color: #f8fafc;
+      border-left: 5px solid #2980b9;
+      border-radius: 4px;
+      color: #2c3e50;
+    }
+    textarea, input.answer-input {
+      width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; background: #fff; text-align: right; direction: rtl; box-sizing: border-box;
+    }
+    
+    .navigation-zone {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .nav-btn {
+      padding: 12px 25px; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; border: none; transition: 0.3s;
+    }
+    .next-btn { background-color: #2980b9; color: white; }
+    .next-btn:hover { background-color: #1f618d; }
+    .prev-btn { background-color: #7f8c8d; color: white; }
+    .prev-btn:hover { background-color: #626567; }
+    
+    .motivation-zone {
+      text-align: center; background: #e8f5e9; border: 1px solid #c8e6c9; padding: 15px; border-radius: 8px; margin-bottom: 25px; color: #2e7d32; font-weight: bold; font-size: 15px;
+    }
+    #submitBtn {
+      background-color: #27ae60; color: white; border: none; padding: 14px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; transition: 0.3s;
+    }
+    #submitBtn:hover { background-color: #1e8449; }
+    
+    .result-box {
+      margin-top: 30px; background: #e8f4fd; border: 1px solid #bee3f8; padding: 20px; border-radius: 8px;
+    }
+    .result-box h3 { color: #2b6cb0; margin-top: 0; }
+    .score-display {
+      font-size: 22px; font-weight: bold; color: #27ae60; text-align: center; margin: 15px 0; background: #fff; padding: 10px; border-radius: 6px; border: 2px dashed #27ae60;
+    }
+    #textToCopy { background: #f7fafc; font-size: 14px; width: 100%; color: #333; font-family: monospace; box-sizing: border-box; }
+    
+    .whatsapp-btn {
+      background-color: #25D366; color: white; border: none; padding: 14px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 15px; transition: 0.3s; display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+    }
+    .whatsapp-btn:hover { background-color: #128C7E; }
+    .hidden { display: none; }
+    
+    .progress-bar-container { background-color: #e0e0e0; border-radius: 10px; margin-bottom: 20px; overflow: hidden; }
+    .progress-bar { height: 8px; background-color: #27ae60; width: 0%; transition: width 0.3s ease; }
+
+    @media print {
+      body * { display: none !important; }
+      body::before {
+        content: "عذراً، تصوير الشاشة أو طباعة الصفحة ممنوع تماماً لحماية مجهود المستر! ⛔";
+        font-size: 24px; color: red; font-weight: bold; text-align: center; display: block; margin-top: 100px; direction: rtl;
+      }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="quiz-container">
+  <div class="header-zone">
+    <h2>امتحان العلوم الشامل - الوحدة الأولى 🧪</h2>
+    <h3>الصف الثالث الإعدادي - الترم الثاني (مراجعة)</h3>
+    <p class="teacher-name">إعداد الأستاذ: عمرو عبد الرازق</p>
+  </div>
+  
+  <div class="timer-box" id="timerBox">الوقت المتبقي: 60:00</div>
+
+  <div class="progress-bar-container" id="progressBarContainer">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <form id="scienceQuizForm">
+    
+    <div class="step-block active" id="step-0">
+      <div class="question-title">بيانات الطالب</div>
+      <div class="student-info">
+        <label for="studentName">اسم الطالب رباعي:</label>
+        <input type="text" id="studentName" required placeholder="اكتب اسمك هنا للبدء...">
+      </div>
+    </div>
+
+    <div class="step-block" id="step-1"><div class="question-title">السؤال الأول: إكمال المعادلات (1 من 10)</div><div class="question-item"><label>انحلال أكسيد الزئبق بالحرارة:</label><div class="equation-box">2HgO (Heat) --&gt; ............ + ............</div><textarea name="eq1" rows="2" placeholder="النواتج..."></textarea></div></div>
+    <div class="step-block" id="step-2"><div class="question-title">السؤال الأول: إكمال المعادلات (2 من 10)</div><div class="question-item"><label>انحلال هيدروكسيد النحاس بالحرارة:</label><div class="equation-box">Cu(OH)2 (Heat) --&gt; ............ + ............</div><textarea name="eq2" rows="2" placeholder="النواتج..."></textarea></div></div>
+    <div class="step-block" id="step-3"><div class="question-title">السؤال الأول: إكمال المعادلات (3 من 10)</div><div class="question-item"><label>انحلال كربونات الكالسيوم بالحرارة:</label><div class="equation-box">CaCO3 (Heat) --&gt; ............ + ............</div><textarea name="eq3" rows="2" placeholder="النواتج..."></textarea></div></div>
+    <div class="step-block" id="step-4"><div class="question-title">السؤال الأول: إكمال المعادلات (4 من 10)</div><div class="question-item"><label>تفاعل الصوديوم مع الماء:</label><div class="equation-box">2Na + 2H2O --&gt; ............ + ............</div><textarea name="eq4" rows="2" placeholder="النواتج..."></textarea></div></div>
+    <div class="step-block" id="step-5"><div class="question-title">السؤال الأول: إكمال المعادلات (5 من 10)</div><div class="question-item"><label>تفاعل النحاس مع حمض الهيدروكلوريك المخفف:</label><div class="equation-box">Cu + HCl --&gt; ............</div><textarea name="eq5" rows="2" placeholder="ماذا يحدث؟..."></textarea></div></div>
+    <div class="step-block" id="step-6"><div class="question-title">السؤال الأول: إكمال المعادلات (6 من 10)</div><div class="question-item"><label>تفاعل الألومنيوم مع الحمض المخفف:</label><div class="equation-box">2Al + 6HCl --&gt; ............ + 3H2</div><textarea name="eq6" rows="2" placeholder="الناتج المفقود..."></textarea></div></div>
+    <div class="step-block" id="step-7"><div class="question-title">السؤال الأول: إكمال المعادلات (7 من 10)</div><div class="question-item"><label>تفاعل انحلال كبريتات النحاس بالحرارة:</label><div class="equation-box">CuSO4 (Heat) --&gt; ............ + ............</div><textarea name="eq7" rows="2" placeholder="النواتج..."></textarea></div></div>
+    <div class="step-block" id="step-8"><div class="question-title">السؤال الأول: إكمال المعادلات (8 من 10)</div><div class="question-item"><label>تفاعل تعادل حمض مع قلوي:</label><div class="equation-box">NaOH + HCl --&gt; ............ + ............</div><textarea name="eq8" rows="2" placeholder="النواتج..."></textarea></div></div>
+    <div class="step-block" id="step-9"><div class="question-title">السؤال الأول: إكمال المعادلات (9 من 10)</div><div class="question-item"><label>تفاعل حمض الكبريتيك مع هيدروكسيد الصوديوم:</label><div class="equation-box">2NaOH + H2SO4 --&gt; ............ + 2H2O</div><textarea name="eq9" rows="2" placeholder="الناتج المفقود..."></textarea></div></div>
+    <div class="step-block" id="step-10"><div class="question-title">السؤال الأول: إكمال المعادلات (10 من 10)</div><div class="question-item"><label>تفاعل إحلال الحديد محل الهيدروجين:</label><div class="equation-box">Fe + 2HCl --&gt; FeCl2 + ............</div><textarea name="eq10" rows="2" placeholder="الغاز المتصاعد..."></textarea></div></div>
+
+    <div class="step-block" id="step-11"><div class="question-title">السؤال الثاني: أكمل العبارات (1 من 8)</div><div class="question-item"><label>تكون نسبة المتفاعلات في بداية التفاعل ............ بينما نسبة النواتج ............</label><input type="text" class="answer-input" name="complete1" placeholder="مثال: 100%، صفر%"></div></div>
+    <div class="step-block" id="step-12"><div class="question-title">السؤال الثاني: أكمل العبارات (2 من 8)</div><div class="question-item"><label>يتم الكشف عن الغاز المتصاعد من الانحلال الحراري لنترات الصوديوم بـ ............ فيحدث ............</label><input type="text" class="answer-input" name="complete2" placeholder="إجابتك..."></div></div>
+    <div class="step-block" id="step-13"><div class="question-title">السؤال الثاني: أكمل العبارات (3 من 8)</div><div class="question-item"><label>يتم الكشف عن الغاز المتصاعد نتيجة إحلال الخارصين محل هيدروجين الحمض بـ ............ فيحدث ............</label><input type="text" class="answer-input" name="complete3" placeholder="إجابتك..."></div></div>
+    <div class="step-block" id="step-14"><div class="question-title">السؤال الثاني: أكمل العبارات (4 من 8)</div><div class="question-item"><label>عند إمرار غاز الهيدروجين على أكسيد النحاس الساخن يتحول أكسيد النحاس إلى ............ ويتكون ............</label><input type="text" class="answer-input" name="complete4" placeholder="إجابتك..."></div></div>
+    <div class="step-block" id="step-15"><div class="question-title">السؤال الثاني: أكمل العبارات (5 من 8)</div><div class="question-item"><label>في التفاعل التالي: (2Br- --&gt; Br2 + 2e-) يحدث لأيون البروميد عملية ............</label><input type="text" class="answer-input" name="complete5" placeholder="إجابتك..."></div></div>
+    <div class="step-block" id="step-16"><div class="question-title">السؤال الثاني: أكمل العبارات (6 من 8)</div><div class="question-item"><label>في تفاعلات الأكسدة والاختزال تعتبر الفلزات عوامل ............ بينما اللافلزات عوامل ............</label><input type="text" class="answer-input" name="complete6" placeholder="إجابتك..."></div></div>
+    <div class="step-block" id="step-17"><div class="question-title">السؤال الثاني: أكمل العبارات (7 من 8)</div><div class="question-item"><label>إذا قلت سرعة التفاعل الكيميائي عند استخدام عامل حفاز فهذا يعني أن العامل المستخدم عامل ............</label><input type="text" class="answer-input" name="complete7" placeholder="إجابتك..."></div></div>
+    <div class="step-block" id="step-18"><div class="question-title">السؤال الثاني: أكمل العبارات (8 من 8)</div><div class="question-item"><label>في التفاعل التالي: (2X + Y --&gt; Z) تكون نسبة تركيز المادة ( ............ ) عندما تكون نسبة تركيز المادتين ( Y , Z ) صفر.</label><input type="text" class="answer-input" name="complete8" placeholder="إجابتك..."></div></div>
+
+    <div class="step-block" id="step-19"><div class="question-title">السؤال الثالث: الأسئلة المقالية (1 من 3)</div><div class="question-item"><label>اكتب معادله انحلال نترات الصوديوم الحراري وعامل التحول الملاحظ:</label><textarea name="essay1" rows="2" placeholder="اكتب الإجابة..."></textarea></div></div>
+    <div class="step-block" id="step-20"><div class="question-title">السؤال الثالث: الأسئلة المقالية (2 من 3)</div><div class="question-item"><label>ترك سلك من الحديد كتلته 10 جم وكذلك برادة حديد لها نفس الكتلة في مكان رطب. أيهما يصدأ أسرع؟ ولماذا؟</label><textarea name="essay2" rows="3" placeholder="اكتب السبب..."></textarea></div></div>
+    <div class="step-block" id="step-21">
+      <div class="question-title">السؤال الثالث: الأسئلة المقالية (3 من 3)</div>
+      <div class="question-item">
+        <label>اذكر طريقتين يمكن بهما زيادة سرعة التفاعل الآتي: (قطعة حديد + حمض هيدروكلوريك):</label>
+        <textarea name="essay3" rows="2" placeholder="الطريقة الأولى والثانية..."></textarea>
+      </div>
+      
+      <div class="motivation-zone">
+        <p>"لا تنال المصاعب إلا بالمتاعب.. اعمل اللي عليك واتعب وخليك فاكر وعد ربنا: {هَلْ جَزَاءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ}" ✨</p>
+      </div>
+      <button type="submit" id="submitBtn">تسليم إجابات الامتحان ورصد التقرير</button>
+    </div>
+
+    <div class="navigation-zone" id="navZone">
+      <button type="button" class="nav-btn prev-btn hidden" id="prevBtn" onclick="changeStep(-1)">السابق</button>
+      <button type="button" class="nav-btn next-btn" id="nextBtn" onclick="changeStep(1)">ابدأ الامتحان (الوقت ساعة واحدة)</button>
+    </div>
+    
+  </form>
+
+  <div id="resultBox" class="result-box hidden">
+    <h3>🎉 تم قفل وتسجيل إجاباتك بنجاح يا بطل!</h3>
+    <div class="score-display" id="finalScoreZone"></div>
+    <p>اضغط على الزر الأخضر بالأسفل لإرسال الإجابات والدرجة مباشرة لمستر عمرو عبد الرازق على الواتساب:</p>
+    <textarea id="textToCopy" readonly rows="13"></textarea>
+    <button type="button" class="whatsapp-btn" onclick="sendToWhatsApp()">💬 إرسال التقرير والدرجة للمستر عبر الواتساب</button>
+  </div>
+</div>
+
+<script>
+let currentStep = 0;
+const totalSteps = 21;
+let examTimer;
+let startTime; 
+const durationInSeconds = 3600; 
+
+document.addEventListener('keydown', function(e) {
+  if (e.keyCode == 123) { e.preventDefault(); return false; }
+  if (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74 || e.keyCode == 67)) { e.preventDefault(); return false; }
+  if (e.ctrlKey && (e.keyCode == 83 || e.keyCode == 85 || e.keyCode == 67 || e.keyCode == 80)) { e.preventDefault(); return false; }
+});
+
+function startTimer() {
+  document.getElementById('timerBox').style.display = 'block';
+  startTime = Date.now(); 
+
+  examTimer = setInterval(function() {
+    let elapsedTime = Math.floor((Date.now() - startTime) / 1000);
+    let timeLeft = durationInSeconds - elapsedTime;
+
+    if (timeLeft <= 0) {
+      clearInterval(examTimer);
+      alert("انتهى الوقت المحدد للامتحان! سيتم تحويلك لصفحة تسليم الإجابات فوراً.");
+      forceSubmit();
+    } else {
+      let minutes = Math.floor(timeLeft / 60);
+      let seconds = timeLeft % 60;
+      document.getElementById('timerBox').innerText = `الوقت المتبقي: ${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+    }
+  }, 1000);
+}
+
+function updateProgress() {
+  const percentage = (currentStep / totalSteps) * 100;
+  document.getElementById('progressBar').style.width = percentage + '%';
+}
+
+function changeStep(direction) {
+  if (currentStep === 0 && direction === 1) {
+    const nameInput = document.getElementById('studentName');
+    if (!nameInput.value.trim()) {
+      alert("من فضلك اكتب اسمك الرباعي أولاً للبدء!");
+      nameInput.focus();
+      return;
+    }
+    startTimer(); 
+  }
+
+  document.getElementById(`step-${currentStep}`).classList.remove('active');
+  currentStep += direction;
+  document.getElementById(`step-${currentStep}`).classList.add('active');
+  
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  
+  if (currentStep > 0) { prevBtn.classList.remove('hidden'); } else { prevBtn.classList.add('hidden'); }
+  
+  if (currentStep === 0) {
+    nextBtn.innerText = "ابدأ الامتحان (الوقت ساعة واحدة)";
+    nextBtn.classList.remove('hidden');
+  } else if (currentStep === totalSteps) {
+    nextBtn.classList.add('hidden');
+  } else {
+    nextBtn.innerText = "السؤال التالي";
+    nextBtn.classList.remove('hidden');
+  }
+  
+  updateProgress();
+}
+
+// دالة ذكية لتنظيف النصوص ومقارنتها دون التقيد بالفروق الطفيفة في الإملاء أو الحروف الكبيرة
+function checkAnswer(userInput, allowedAnswers) {
+  if (!userInput) return false;
+  let cleanInput = userInput.trim().toLowerCase().replace(/\s+/g, '');
+  // تنظيف هاء التأنيث والتاء المربوطة لتسهيل التصحيح التلقائي للكلمات العربية
+  cleanInput = cleanInput.replace(/ة/g, 'ه').replace(/[أإآ]/g, 'ا');
+  
+  for (let ans of allowedAnswers) {
+    let cleanAns = ans.trim().toLowerCase().replace(/\s+/g, '');
+    cleanAns = cleanAns.replace(/ة/g, 'ه').replace(/[أإآ]/g, 'ا');
+    if (cleanInput.includes(cleanAns) || cleanAns.includes(cleanInput)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function generateReport() {
+  const name = document.getElementById('studentName').value || "غير مسجل";
+  
+  let totalElapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+  let elapsedMinutes = Math.floor(totalElapsedSeconds / 60);
+  let elapsedSeconds = totalElapsedSeconds % 60;
+  let timeSpentString = `${elapsedMinutes} دقيقة و ${elapsedSeconds} ثانية`;
+
+  let totalScore = 0;
+
+  // جلب الإجابات المدخلة
+  const eq1 = document.getElementsByName('eq1')[0].value;
+  const eq2 = document.getElementsByName('eq2')[0].value;
+  const eq3 = document.getElementsByName('eq3')[0].value;
+  const eq4 = document.getElementsByName('eq4')[0].value;
+  const eq5 = document.getElementsByName('eq5')[0].value;
+  const eq6 = document.getElementsByName('eq6')[0].value;
+  const eq7 = document.getElementsByName('eq7')[0].value;
+  const eq8 = document.getElementsByName('eq8')[0].value;
+  const eq9 = document.getElementsByName('eq9')[0].value;
+  const eq10 = document.getElementsByName('eq10')[0].value;
+
+  const comp1 = document.getElementsByName('complete1')[0].value;
+  const comp2 = document.getElementsByName('complete2')[0].value;
+  const comp3 = document.getElementsByName('complete3')[0].value;
+  const comp4 = document.getElementsByName('complete4')[0].value;
+  const comp5 = document.getElementsByName('complete5')[0].value;
+  const comp6 = document.getElementsByName('complete6')[0].value;
+  const comp7 = document.getElementsByName('complete7')[0].value;
+  const comp8 = document.getElementsByName('complete8')[0].value;
+
+  const essay1 = document.getElementsByName('essay1')[0].value;
+  const essay2 = document.getElementsByName('essay2')[0].value;
+  const essay3 = document.getElementsByName('essay3')[0].value;
+
+  // قواعد التصحيح التلقائي الذكي
+  if (checkAnswer(eq1, ['2hg+o2', 'hgo', 'o2'])) totalScore++;
+  if (checkAnswer(eq2, ['cuo+h2o', 'cuo'])) totalScore++;
+  if (checkAnswer(eq3, ['cuo+co2', 'cuo'])) totalScore++;
+  if (checkAnswer(eq4, ['2naoh+h2', 'naoh'])) totalScore++;
+  if (checkAnswer(eq5, ['لايحدث', 'لا يتفاعل', 'no تفاعل'])) totalScore++;
+  if (checkAnswer(eq6, ['2alcl3', 'alcl3'])) totalScore++;
+  if (checkAnswer(eq7, ['cuo+so3', 'cuo'])) totalScore++;
+  if (checkAnswer(eq8, ['nacl+h2o', 'nacl+h2', 'nacl']) && !eq8.toLowerCase().includes('h2')) totalScore++; // تصحيح ذكي للماء
+  if (checkAnswer(eq8, ['nacl+h2'])) totalScore += 0.5; // لو كتب هيدروجين بدال ماء ياخد نصف درجة
+  if (checkAnswer(eq9, ['na2so4', '2naso4'])) totalScore++;
+  if (checkAnswer(eq10, ['h2'])) totalScore++;
+
+  if (checkAnswer(comp1, ['100', 'صفر'])) totalScore++;
+  if (checkAnswer(comp2, ['ثقاب', 'توهج', 'يشتعل'])) totalScore++;
+  if (checkAnswer(comp3, ['فرقعه', 'ثقاب'])) totalScore++;
+  if (checkAnswer(comp4, ['نحاس', 'ماء', 'بخار'])) totalScore++;
+  if (checkAnswer(comp5, ['اكسده', 'أكسدة'])) totalScore++;
+  if (checkAnswer(comp6, ['مختزله', 'مؤكسده'])) totalScore++;
+  if (checkAnswer(comp7, ['سالب', 'حفز سالب'])) totalScore++;
+  if (checkAnswer(comp8, ['100', 'x'])) totalScore++;
+
+  if (checkAnswer(essay1, ['nano2', 'o2'])) totalScore++;
+  if (checkAnswer(essay2, ['براده', 'مساحه السطح'])) totalScore++;
+  if (checkAnswer(essay3, ['حراره', 'تركيز', 'درجه'])) totalScore++;
+
+  // عرض النتيجة للطالب في الصفحة
+  document.getElementById('finalScoreZone').innerText = `🎯 درجتك التقديرية هي: ${totalScore} من 21`;
+
+  let equationsReport = `• معادلة (1): ${eq1 || "لم يجب"}\n• معادلة (2): ${eq2 || "لم يجب"}\n• معادلة (3): ${eq3 || "لم يجب"}\n• معادلة (4): ${eq4 || "لم يجب"}\n• معادلة (5): ${eq5 || "لم يجب"}\n• معادلة (6): ${eq6 || "لم يجب"}\n• معادلة (7): ${eq7 || "لم يجب"}\n• معادلة (8): ${eq8 || "لم يجب"}\n• معادلة (9): ${eq9 || "لم يجب"}\n• معادلة (10): ${eq10 || "لم يجب"}`;
+  let completeReport = `• جـ (1): ${comp1 || "لم يجب"}\n• جـ (2): ${comp2 || "لم يجب"}\n• جـ (3): ${comp3 || "لم يجب"}\n• جـ (4): ${comp4 || "لم يجب"}\n• جـ (5): ${comp5 || "لم يجب"}\n• جـ (6): ${comp6 || "لم يجب"}\n• جـ (7): ${comp7 || "لم يجب"}\n• جـ (8): ${comp8 || "لم يجب"}`;
+
+  return `📝 إجابات امتحان العلوم الشامل (الوحدة الأولى)
+👤 اسم الطالب رباعي: ${name}
+⏱️ الوقت المستغرق في الحل: ${timeSpentString}
+📊 الدرجة المحسوبة تلقائياً: ${totalScore} من 21
+----------------------------------------
+[السؤال الأول: إكمال المعادلات]
+${equationsReport}
+
+[السؤال الثاني: أكمل العبارات]
+${completeReport}
+
+[السؤال الثالث: الأسئلة المقالية]
+• انحلال نترات الصوديوم: ${essay1 || "لم يجب"}
+• سلك الحديد أم البرادة والسبب: ${essay2 || "لم يجب"}
+• طريقتين لزيادة السرعة: ${essay3 || "لم يجب"}
+----------------------------------------
+🎯 تم التجميع والتصحيح بنجاح.. أرسل التقرير فوراً للأستاذ عمرو عبد الرازق`;
+}
+
+function showResultPage(reportText) {
+  clearInterval(examTimer);
+  document.getElementById('textToCopy').value = reportText;
+  document.getElementById('resultBox').classList.remove('hidden');
+  document.getElementById('submitBtn').style.display = 'none';
+  document.getElementById('navZone').style.display = 'none';
+  document.getElementById('progressBarContainer').style.display = 'none';
+  document.getElementById('timerBox').style.display = 'none';
+  if(document.getElementById(`step-${currentStep}`)) {
+     document.getElementById(`step-${currentStep}`).classList.remove('active');
+  }
+  document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
+}
+
+document.getElementById('scienceQuizForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  showResultPage(generateReport());
+});
+
+function forceSubmit() {
+  showResultPage(generateReport());
+}
+
+function sendToWhatsApp() {
+  const report = document.getElementById('textToCopy').value;
+  const myPhoneNumber = "201112996672"; 
+  const encodedText = encodeURIComponent(report);
+  const whatsappURL = `https://wa.me/${myPhoneNumber}?text=${encodedText}`;
+  window.open(whatsappURL, '_blank');
+}
+</script>
+
+</body>
+</html>
